@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Busca TI</title>
+
+<style>
+body {
+  font-family: Arial;
+  background:#eef1f5;
+  padding:20px;
+}
+
+input {
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+.result {
+  background:white;
+  margin-top:10px;
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.result:hover {
+  background:#f3f4f6;
+}
+</style>
+</head>
+
+<body>
+
+<input type="text" placeholder="🔍 Buscar ajuda (senha, impressora, ERP...)" onkeyup="search(this.value)">
+
+<div id="results"></div>
+
+<script>
+
+const items = [
+  { name: "Redefinir senha", link: "LINK_SENHA" },
+  { name: "Problemas com impressora", link: "LINK_IMPRESSORA" },
+  { name: "ERP lento", link: "LINK_STATUS" },
+  { name: "Chamadas no Teams", link: "LINK_TEAMS" }
+];
+
+function search(q){
+  const r = document.getElementById("results");
+  r.innerHTML = "";
+
+  items
+    .filter(i => i.name.toLowerCase().includes(q.toLowerCase()))
+    .forEach(i => {
+      r.innerHTML += `<div class="result" onclick="window.open('${i.link}')">${i.name}</div>`;
+    });
+}
+
+</script>
+
+</body>
+</html>
